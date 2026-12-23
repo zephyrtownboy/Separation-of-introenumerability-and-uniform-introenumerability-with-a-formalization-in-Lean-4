@@ -1,0 +1,8 @@
+import Research.Separation
+import Research.SeparationClosure
+
+set_option linter.hashCommand false
+open EnumerationResearch
+
+#check introenumerable_degree_without_uniform_representative
+#print axioms introenumerable_degree_without_uniform_representative

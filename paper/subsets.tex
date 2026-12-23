@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,enumitem,graphicx,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{19334D}
+\definecolor{jade}{HTML}{006555}
+\definecolor{slate}{HTML}{4B6171}
+\usepackage[bookmarksopen=true,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,
+ pdftitle={An introreducible set with no same-degree uniformly introreducible subset},
+ pdfsubject={Turing reducibility and finite decompositions}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{Turing reducibility}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}Uniform recovery on subsets}
+\fancyhead[R]{\sffamily\footnotesize\color{jade}\running}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research note}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{lead}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\thesection}{\arabic{section}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex \@plus -.5ex \@minus -.3ex}{1.3ex \@plus.2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.45em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\tagline}[1]{\par\noindent{\color{jade}\sffamily\small\bfseries #1}\par}
+\newcommand{\EE}{\leq_{\rm e}}
+\newcommand{\eqe}{\equiv_{\rm e}}
+\newcommand{\oo}{\omega}
+\newcommand{\infsub}[1]{[#1]^\omega}
+\newcommand{\fin}{<\omega}
+\newcommand{\ext}{\succeq}
+\newcommand{\dif}{\smallsetminus}
+\newcommand{\UI}{\mathrm{UI}}
+\newcommand{\IE}{\mathrm{IE}}
+\newcommand{\varn}{\varnothing}
+\newcommand{\ttt}[1]{{\small\texttt{#1}}}
+\newcommand{\ii}{\mathrm i}
+\setlist{leftmargin=*,nosep,topsep=4pt,itemsep=3pt}
+\setlength\parindent{1.3em}
+\setlength\parskip{1.8pt plus .4pt}
+\setlength\abovedisplayskip{7pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{7pt plus 2pt minus 2pt}
+\setlength\emergencystretch{1em}
+\linespread{1.07}
+\raggedbottom
+\begin{document}
+\thispagestyle{lead}
+\tagline{COMPANION NOTE \qquad / \qquad WRITTEN PROOF}
+\vspace{12pt}
+{\noindent\color{ink}\fontsize{20.74}{24}\selectfont\bfseries
+An introreducible set with no same-degree\\
+uniformly introreducible subset\par}
+\vspace{10pt}
+\noindent
+This note considers the subset question for Turing reducibility.
+Every Turing degree has a uniformly introreducible representative, obtained
+by coding initial segments. Selecting a subset of a given representative
+can require a genuine increase in degree.
+
+\section{Statement and consequences}
+For an infinite set $A\subseteq\oo$, write $\infsub A$ for its infinite
+subsets. Recall that $A$ is \emph{introreducible} if $A\le_T X$ for every
+$X\in\infsub A$. Uniform introreducibility requires one functional for all
+$X$. An enumeration operator enumerates outputs from c.e.\ rules with
+finite positive supports. Every enumeration operator is monotone.
+
+\begin{theorem}\label{main}
+There are an infinite introreducible $A$ and enumeration operators
+$\Theta,\Sigma$ such that
+\[
+ \Sigma(A)=\oo\dif A,\qquad
+ (\forall X\in\infsub A)(\exists m\in A)\quad\Theta(X\cup\{m\})=A .
+\]
+For every infinite $B\subseteq A$ c.e.\ in $A$, there is no finite cover
+$B=\bigcup_{i<k}B_i$ with enumeration operators $\Gamma_i$ such that
+$\Gamma_i(X)=A$ for all $i<k$ and $X\in\infsub{B_i}$.
+\end{theorem}
+
+\lead{Uniform Turing reductions}
+If a functional computes $A$ on all infinite subsets of a fixed infinite
+set $D$, a single enumeration operator enumerates $A$ there. For each
+computation with output $1$ on a finite oracle string, issue the rule
+supported by the positions carrying $1$. An infinite $X\subseteq D$ that
+contains this support has an infinite subset extending the string, so the
+rule is safe. Every true positive has a finite computation on $X$.
+See also \cite[Proposition 2.1]{ght}.
+
+\lead{Consequences}
+This answers the five existence questions in \cite[Questions 4.17]{em}.
+If $B\in\infsub A$ were uniformly introreducible and $B\le_T A$, compose
+its uniform reduction with $A\le_T B$, then apply the preceding argument.
+This contradicts Theorem~\ref{main} with one piece. A uniformly introenumerable subset $B$ of the same enumeration
+degree is also c.e.\ in $A$. Composing its uniform self-reduction with
+$A\EE B$ again yields a forbidden procedure.
+Taking $B=A$ rules out finite decompositions for either reducibility.
+Finally, if $A$ were a finite union of uniformly introreducible sets,
+each infinite piece would compute $A$ by introreducibility. Composing these
+reductions with the corresponding uniform procedures gives a forbidden cover.
+
+The conclusion concerns the degree of the subset. It is consistent with
+the existence of uniformly introreducible subsets proved in
+\cite{cintioli}. Here $A$ has total enumeration degree because of $\Sigma$.
+The example separating enumeration degrees is constructed separately in
+the main note.
+
+\newpage
+\renewcommand{\running}{Triples and finite information}
+\section{The conditions}
+For $d<y$, let a computable table entry be a tuple of finite sets
+\[
+               T(d,y)=\bigl((\theta(m,d,y))_{m\le d},\ \sigma(d,y)\bigr).
+\]
+Arrange for every finite assignment at distinct keys $d$ to occur
+simultaneously at arbitrarily large $y$, by coding the assignment in $y$
+with padding. Set
+\[
+ \Theta(X)=\bigcup_{\substack{m,d,y\in X\\m\le d<y}}\theta(m,d,y),
+ \qquad
+ \Sigma(X)=\bigcup_{\substack{d,y\in X\\d<y}}\sigma(d,y).
+\]
+Write $I(G)=[0,\max G]$ for finite nonempty $G$ and $I(\varn)=\varn$.
+A condition has finite $G\subseteq H$, a profile
+$L_d=((K_{d,m})_{m\le d},E_d)$ of finite sets at each $d\in H$, and a set
+$R$ of possible future inputs. Put $S_d=K_{d,d}$. Require the following.
+\begin{enumerate}[label=(\alph*)]
+\item $\Theta(G)\subseteq G$ and $\Sigma(G)\subseteq I(G)\dif G$.
+\item At $d\in G$, $E_d=\varn$ and $K_{d,m}\subseteq G$ whenever
+$m\in G$ and $m\le d$.
+\item Every $y\in R$ exceeds all of $H$ and satisfies $T(d,y)=L_d$
+for $d\in H$.
+\item $R$ realizes every finite assignment of profiles on keys outside
+$H$ at arbitrarily large $y$. Call this property \emph{richness} outside $H$.
+\end{enumerate}
+A point of $H\dif G$ is permanently negative. The empty condition has
+$G=H=\varn$ and $R=\oo$.
+
+\lead{Extension}
+In going from $p$ to $q\ext p$, enlarge $G,H$, preserve the old profiles
+and require $G_q\cap H_p=G_p$, $R_q\subseteq R_p$ and
+$G_q\dif G_p\subseteq R_p$. For each new positive $d$ require
+\begin{equation}
+              m\in G_p\dif S_d^q\quad\Longrightarrow\quad
+              G_p\subseteq K^q_{d,m}.                    \tag{1}\label{one}
+\end{equation}
+Here $m<d$. This order is transitive since profiles persist and the
+positive sets grow. New positives always exceed all old keys. New negative
+keys may lie below them.
+
+\lead{Basic extensions}
+We may thin $R$ to any subset retaining richness. We may also add any
+finitely many fresh keys as negative, prescribing arbitrary profiles there.
+Restrict $R$ to points above the enlarged $H$ matching these profiles.
+Richness follows by combining assignments at disjoint keys.
+
+For a finite $D\subseteq R$ such that $G\cup D$ satisfies (a), we can add
+all of $D$ positively as one block. At each $d\in D$ put $S_d=G$ and
+let $E_d$ and all $K_{d,m}$ for $m<d$ be empty. Shrink $R$ as above.
+The old profiles stay safe since every new $m$ exceeds every old key and
+\eqref{one} is vacuous. Any singleton in $R$ works, by the old profiles.
+For totality we use two points $d<y$ in $R$ with all positive entries at
+$(d,y)$ empty and $\sigma(d,y)=I(G)\dif G$. Choose $d$ first and then
+use richness at this fresh key. This gives (a), since pairs with old
+keys respect their old profiles.
+
+\newpage
+\renewcommand{\running}{Selecting a common point}
+\section{Recovery and the selection problem}
+Perform the two-point extension infinitely often along a chain and put
+$A=\bigcup G$. We have $\Theta(A)\subseteq A$ by finite use. All of
+$I(G)$ is fixed by future extensions, so $\Sigma(A)\subseteq\oo\dif A$.
+The two-point extensions supply every missing number as the positive
+maxima grow. Thus $\Sigma(A)=\oo\dif A$.
+
+Let $X\in\infsub A$. If $\Theta(X)=A$, adjoining any $m\in A$ works.
+Otherwise choose $m\in A\dif\Theta(X)$. For $d\in X$, a sufficiently
+late $y\in X$ gives $\theta(d,d,y)=S_d$, so $m\notin S_d$. Given any
+$a\in A$, choose a stage with $a,m$ positive, take $d\in X$ entering
+later and then $y\in X$ entering still later. By \eqref{one},
+\[
+                 a\in K_{d,m}=\theta(m,d,y).
+\]
+Consequently $\Theta(X\cup\{m\})=A$. Hardcoding $m$ and dovetailing
+positive and negative enumerations using $\Sigma$ gives $A\le_T X$.
+
+\lead{Finite computations}
+List all requirements $(W,k,\Gamma_0,\ldots,\Gamma_{k-1})$, with $W$
+an oracle c.e.\ procedure, $k\ge1$ and the $\Gamma_i$ enumeration operators.
+We aim to defeat this cover on $A\cap W^A$ if that set is infinite. Put
+\[
+ Y(G)=\{x\in G: W\text{ enumerates }x\text{ using only bits in }I(G)
+                         \text{ answered by }G\}.
+\]
+This finite set increases under positive end extensions, and its union
+along the chain is $A\cap W^A$. Keeping $G$ unchanged preserves $Y(G)$.
+
+At the current base $p$, if some $q\ext p$ and $b$ have
+$Y(G_t)\subseteq[0,b]$ for every $t\ext q$, take $q$ and finish the
+requirement. Otherwise every extension of $p$ can select a point above
+any given bound in a further extension.
+
+\lead{The tuple}
+In this unbounded case choose distinct $n_0,\ldots,n_k\in R_p$.
+Form $k+1$ extensions of $p$ with identical $H,L,R$, including all the
+markers in $H$, but adding only $n_i$ positively in coordinate $i$.
+Use the singleton profiles of Section 2 at every marker and restrict the
+reservoir to match all of them. The positive sets $G_i$ intersect pairwise
+in $C=G_p$.
+
+Use coordinatewise extensions through tuples having the same $H,L,R$
+across coordinates and having all pairwise positive intersections equal
+to a common set $C$. Private points remain private since they are already
+negative in the other coordinates. For a tuple $v$ write
+\[
+                    Z_v=\bigcap_{i=0}^k Y(G_i).
+\]
+The set $Z_v$ grows by inclusion. The next step allows it to grow without
+bound, even though $W$ may use negative oracle answers.
+
+
+\newpage
+\renewcommand{\running}{Synchronizing the selections}
+\section{One common point in all coordinates}
+\begin{lemma}\label{sync}
+In the unbounded case, every tuple $v$ has a tuple extension $w$
+with a member of $Z_w$ above any prescribed bound $b$.
+\end{lemma}
+\begin{proof}
+Write $H,L,R$ for the common data of $v$ and put $U_{-1}=R$.
+For $i=0,\ldots,k$ in order, construct a rich set $U_i\subseteq U_{i-1}$
+of points above $b$. For each $x\in U_i$ we also obtain a finite set
+$D_x^i\subseteq U_{i-1}$ of new positives in a temporary extension of
+coordinate $i$, satisfying
+\[
+                   x\in D_x^i\cap Y(G_i\cup D_x^i).
+\]
+For fixed $i$ the sets $D_x^i$ will be pairwise disjoint.
+
+Temporarily thin the reservoir of coordinate $i$ to $U_{i-1}$. Consider
+in succession all pairs $(f,h)$ of a finite assignment of profiles outside
+$H$ and a natural number. For each pair, start again from this thinned
+condition. Choose $B$ above $b,h$, all old keys, all keys of $f$ and
+all earlier blocks for this $i$. Add the keys of $f$ as negative with
+the specified profiles and discard reservoir points at most $B$.
+By unboundedness, a further extension selects some $x>B$.
+Use all of its new positives as $D_x^i$ and put $x$ into $U_i$.
+The block lies above $B$, and each of its elements realizes $f$.
+This gives disjoint blocks and richness of $U_i$.
+
+Pick $x\in U_k$ and write $D_i=D_x^i$. If $i<j$ then $D_j\subseteq U_i$,
+while $D_i\cap U_i=\{x\}$ by disjointness. Thus $D_i\cap D_j=\{x\}$.
+Keep the positive sets $G'_i=G_i\cup D_i$ exactly as in the successful
+searches. Discard the temporary restrictions and extend $v$ directly.
+Use $H'=H\cup\bigcup_i D_i$, retaining the old profiles. All new $E$
+entries are empty. The following new profiles are common to every coordinate.
+\begin{itemize}[label=$\bullet$]
+\item At $x$ put $S_x=C$. For $m<x$ put $K_{x,m}=G_i$ if
+$m\in G_i\dif C$, and put $K_{x,m}=\varn$ otherwise.
+\item At $d\in D_i\dif\{x\}$ put $S_d=G_i$ and let $K_{d,m}=\varn$
+for $m<d$.
+\end{itemize}
+Restrict the original $R$ to match these new profiles above $H'$.
+
+The private sets $G_i\dif C$ are disjoint. A nonempty off-diagonal
+entry at $x$ for a private $m$ matters only in its own coordinate, where
+it gives exactly the value needed in \eqref{one}. Other new keys are
+positive in just one coordinate and omit no old positive there from their
+diagonal. The old profiles cannot see a new $m$ since $m\le d$ is required.
+Actual table safety and the successful computations are unchanged because
+the finite positive sets are precisely the searched ones. The new common
+intersection is $C\cup\{x\}$, and $x$ belongs to every $Y(G'_i)$.
+\end{proof}
+
+\newpage
+\renewcommand{\running}{Excluding finite covers}
+\section{Choosing a coordinate}
+Replace each support $F$ of each $\Gamma_i$ by $F\cup\{x\}$ for all $x\in\oo$ so that $\Gamma_i(\varn)=\varn$. This preserves values
+on nonempty sets. For $S$ finite, call a coloring $d$ with $k$ colors
+\emph{avoiding} if $\Gamma_i(d^{-1}(i))\cap S=\varn$ for every $i<k$.
+For infinite $X$ let $c_X(S)$ be the greatest $h\le k$ for which some
+tail of $X$ has $h$ such colorings that give pairwise distinct colors at
+each point. The empty tuple is allowed.
+
+An $(S,h)$-obstruction is a nonempty finite set admitting no such tuple.
+By compactness of the space of colorings, for $1\le h\le k$,
+\[
+ c_X(S)<h\quad\Longleftrightarrow\quad
+ X\ \text{contains }(S,h)\text{-obstructions arbitrarily far out}.
+\]
+Indeed a violation of avoidance or distinctness has a finite witness.
+If a tail has no finite obstruction, all the closed constraints there
+are therefore jointly satisfiable.
+
+If the proposed cover of $B=A\cap W^A$ succeeds then, for every
+$X\in\infsub B$, every finite $S$ disjoint from $A$, and every $n\in A$,
+\begin{equation}
+                     c_X(S\cup\{n\})<c_X(S).            \tag{2}\label{drop}
+\end{equation}
+To see this, assign each point one genuine covering color and pass to a
+tail omitting finite cells. This assignment avoids $S$ by monotonicity.
+A coloring avoiding $n$ agrees with it only finitely often, since
+infinitely many agreements in one color would force $n$ as an output.
+For a maximal tuple avoiding $S\cup\{n\}$, discard the finitely many
+agreements and append the genuine assignment.
+
+\lead{Deciding the values}
+Let $S_i=\{n_j:j<i\}$ for $0\le i\le k+1$. For each of these sets and
+each $1\le h\le k$, ask at the current tuple whether there are a tuple
+extension $v$ and a number $b$ such that no further tuple extension $w$
+has an $(S_i,h)$-obstruction in $Z_w$ above $b$. If so, move to such a
+$v$. Otherwise record a demand to obtain such obstructions above
+arbitrarily large bounds. These decisions persist under tuple extension.
+
+On any increasing sequence satisfying the demands with $X=\bigcup_v Z_v$
+infinite, a yes answer gives $c_X(S_i)\ge h$ by finite containment, and
+a no answer gives $c_X(S_i)<h$. Such sequences exist by Lemma~\ref{sync}
+and the density of the recorded demands. Thus all the values are fixed
+before choosing the main coordinate. They are nonincreasing in $i$
+and belong to $\{0,\ldots,k\}$. Some $i\le k$ therefore satisfies
+\[
+                       c_X(S_i)=c_X(S_{i+1}).
+\]
+Adopt coordinate $i$ as the main condition, keeping the tuple for later
+visits. It makes $n_i$ positive and every point of $S_i$ negative.
+Once the demands are met and $X$ is infinite, the equality contradicts
+\eqref{drop}.
+
+\newpage
+\renewcommand{\running}{One construction for all requirements}
+\section{Maintaining the tuples}
+At any moment each active tuple contains the current main condition as
+its chosen coordinate. A change in the main condition is reflected in
+every unvisited tuple as follows. In all its other coordinates keep the
+positive sets unchanged while adopting the new common $H,L,R$.
+
+This is a coordinatewise extension. The old profiles are fixed, all added
+keys are negative in the unchanged coordinates and no new positive
+obligations arise there. In the main coordinate all new positives lie
+outside the old common $H$, so the pairwise intersections with the
+other coordinates stay exactly the same. In particular, private markers
+remain private. There is no requirement relating the private sets of
+different tuples.
+
+Starting at the empty condition, at stage $s$ initialize the next
+requirement, perform the two-point extension of Section 2, and visit each
+active tuple. At a visit meet its finitely many recorded demands above
+$s$ in succession and use Lemma~\ref{sync} to obtain a common selected
+point above $s$. After each operation reflect the main extension to
+the unvisited tuples as just described.
+
+The main positive union $A$ is infinite and satisfies the recovery
+conclusions of Section 3. For each requirement the bounded case ensures
+$A\cap W^A$ finite. Otherwise its tuple yields an infinite
+$X=\bigcup_v Z_v\subseteq A\cap W^A$ with the equality of Section 5,
+so the proposed cover fails. Every $B\subseteq A$ c.e.\ in $A$ has the
+form $A\cap W^A$. This proves Theorem~\ref{main}. \hfill$\square$
+
+\lead{An arithmetic bound}
+One may restrict reservoirs to c.e.\ sets. Given a valid condition,
+existence of a further selection above a bound is a c.e.\ test. Search
+for finite $D\subseteq R$ such that $G\cup D$ satisfies (a) and has the
+desired witnessed selection. Section 2 makes any such block a legal
+extension. Hence the searches producing the $U_i$ can be performed
+effectively, since they terminate in the unbounded case.
+
+Likewise, existence of a further tuple with a specified kind of obstruction
+above a bound is c.e.\ on valid inputs. Search the finite enlarged domains,
+profiles and positive sets satisfying the finite clauses and wait for
+the added positives to appear in $R$. The old $R$ restricted to the
+matching profiles above the new keys supplies a common rich reservoir.
+The obstruction and selected points have finite witnesses. Validity and
+extension on c.e.\ reservoir indices are $\Pi^0_2$ conditions by richness
+and inclusion. Thus the two existential decisions of Sections 3 and 5
+are at most $\Sigma^0_3$. The chain can be built using $0'''$, which
+decides $A$ by waiting for the positive maximum to exceed the input.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{cintioli} P. Cintioli.
+\href{https://arxiv.org/abs/2609.17605}{Every introenumerable set contains a uniformly introreducible subset}.
+arXiv:2609.17605, 2026.
+\bibitem{em} T. Em. \href{https://arxiv.org/abs/2602.11134}{On sets that encode themselves}.
+arXiv:2602.11134, 2026.
+\bibitem{ght} N. Greenberg, M. Harrison-Trainor, L. Patey and D. Turetsky.
+\href{https://arxiv.org/abs/2011.03386}{Computing sets from all infinite subsets}.
+arXiv:2011.03386.
+\end{thebibliography}
+\endgroup
+\end{document}

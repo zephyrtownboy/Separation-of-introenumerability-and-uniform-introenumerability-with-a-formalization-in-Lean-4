@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,enumitem,graphicx,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{19334D}
+\definecolor{jade}{HTML}{006555}
+\definecolor{slate}{HTML}{4B6171}
+\usepackage[bookmarksopen=true,colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,
+ pdftitle={An introenumerable degree with no uniformly introenumerable representative},
+ pdfsubject={Enumeration reducibility and finite decompositions}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{Degree separation}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}Introenumerability in the enumeration degrees}
+\fancyhead[R]{\sffamily\footnotesize\color{jade}\running}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research note}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{lead}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\thesection}{\arabic{section}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex \@plus -.5ex \@minus -.3ex}{1.3ex \@plus.2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.45em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\tagline}[1]{\par\noindent{\color{jade}\sffamily\small\bfseries #1}\par}
+\newcommand{\EE}{\leq_{\rm e}}
+\newcommand{\eqe}{\equiv_{\rm e}}
+\newcommand{\oo}{\omega}
+\newcommand{\infsub}[1]{[#1]^\omega}
+\newcommand{\fin}{<\omega}
+\newcommand{\ext}{\succeq}
+\newcommand{\dif}{\smallsetminus}
+\newcommand{\UI}{\mathrm{UI}}
+\newcommand{\IE}{\mathrm{IE}}
+\newcommand{\varn}{\varnothing}
+\newcommand{\ttt}[1]{{\small\texttt{#1}}}
+\newcommand{\ii}{\mathrm i}
+\setlist{leftmargin=*,nosep,topsep=4pt,itemsep=3pt}
+\setlength\parindent{1.3em}
+\setlength\parskip{1.8pt plus .4pt}
+\setlength\abovedisplayskip{7pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{7pt plus 2pt minus 2pt}
+\setlength\emergencystretch{1em}
+\linespread{1.07}
+\raggedbottom
+\begin{document}
+\thispagestyle{lead}
+\tagline{COMPUTABILITY THEORY \qquad / \qquad ENUMERATION DEGREES}
+\vspace{12pt}
+{\noindent\color{ink}\fontsize{21}{25}\selectfont\bfseries
+An introenumerable degree with no\\
+uniformly introenumerable representative\par}
+\vspace{10pt}
+\noindent
+There is an infinite set $A$ that can be enumerated from each of its infinite
+subsets, yet no set of the same enumeration degree admits a uniform procedure.
+The nonuniform choice is especially small. One fixed operator suffices after
+adjoining a single missing output to the input. The choice of that number
+may depend on the infinite subset.
+
+\section{The degree question}\label{sec:main}
+An \emph{enumeration operator} $W$ is a c.e.\ set of rules $(a,F)$ with
+$a\in\oo$ and $F$ finite. Write
+\[
+ W(X)=\{a:(\exists F\subseteq X)\ (a,F)\in W\},
+ \qquad A\EE B\ \Longleftrightarrow\ (\exists W)\ W(B)=A .
+\]
+Such operators are monotone and commute with increasing unions, since each
+output uses only finitely many inputs. They compose by substituting a finite
+witness for each input of a rule. Write $A\eqe B$ for mutual reducibility.
+
+For infinite $A$, let $\infsub A$ denote its infinite subsets. We call $A$
+\emph{introenumerable} (IE) if $A\EE X$ for each $X\in\infsub A$, and
+\emph{uniformly introenumerable} (UI) if a single operator works for all
+such $X$. A degree has a property if it contains a representative with it.
+The question appears in Li \cite[Remark 1.7]{li} and in
+Jacobsen-Grocott \cite[Question 5.5.14]{jac}.
+
+\begin{theorem}\label{thm:main}
+There exist an infinite set $A$ and an operator $\Theta$ satisfying $\Theta(A)\subseteq A$ and
+\begin{align}
+ X\in\infsub A,\quad m\in A\dif\Theta(X)
+       &\ \Longrightarrow\ \Theta(X\cup\{m\})=A, \tag{R}\label{eq:R}\\
+ \text{for all }W,J,\quad W(A)\text{ infinite}
+       &\ \Longrightarrow\ (\exists Y\in\infsub{W(A)})\ J(Y)\ne A .
+             \tag{D}\label{eq:D}
+\end{align}
+All rules for $\Theta$ have two-element supports.
+\end{theorem}
+
+\begin{corollary}\label{cor:degree}
+The UI degrees form a proper subclass of the IE degrees.
+\end{corollary}
+\begin{proof}
+Given $X\in\infsub A$, either $\Theta(X)=A$ or a choice of $m$ in
+\eqref{eq:R} works. Hardcode $m$ by deleting it from every rule's support.
+Thus $A$ is IE. Suppose $B=W(A)$ is UI via $U$ and $A=V(B)$. Then
+$J=V\circ U$ recovers $A$ on every infinite subset of $W(A)$,
+contradicting \eqref{eq:D}. Every UI set is IE by definition.
+\end{proof}
+
+\medskip
+\noindent{\small\color{slate}Sections 1--4 give the main proof, formalized in Lean.
+Sections 5--6 extend the construction to finite covers. Section 7 analyzes the uniform procedure.
+Section 8 describes verification and sources.}
+
+\newpage
+\section{A computable table and finite conditions}\label{sec:conditions}
+
+Choose a computable table of finite sets $\theta(x,y)$ with the following
+property. For every finite $D$ and every assignment of finite sets $T_x$ to
+$x\in D$, arbitrarily large $y$ satisfy $\theta(x,y)=T_x$ for all $x\in D$.
+Indeed, let $y$ code a finite list of ordered pairs and a padding parameter.
+Take $\theta(x,y)$ to be the set of second coordinates paired with $x$ in
+that list. Define
+\[
+        \Theta(X)=\bigcup_{\substack{x,y\in X\\ x<y}}\theta(x,y).
+\]
+These are computable rules with supports $\{x,y\}$. The padding will always
+allow the larger input $y$ to be chosen after the desired outputs are known.
+
+\lead{Conditions}
+A condition $p$ has disjoint finite positive and negative sets $G_p,N_p$.
+Write $D_p=G_p\cup N_p$. Require $\Theta(G_p)\subseteq G_p$.
+Each $x\in G_p$ carries a promise $S_p(x)\subseteq G_p$.
+Each $x\in N_p$ carries an arbitrary finite set $P_p(x)$ prescribing a future
+table value. A negative point is excluded from the final set along every
+chain through $p$.
+
+\lead{Extension}
+Write $q\ext p$ if $G_q\supseteq G_p$, $N_q\supseteq N_p$, the functions
+$S,P$ agree with their old values on their old domains, and each new
+positive $y\in G_q\dif G_p$ exceeds every point of $D_p$ and satisfies
+\begin{align}
+   S_p(x)&\subseteq\theta(x,y)       &&(x\in G_p), \tag{1}\label{cover}\\
+   G_p&\subseteq\theta(x,y)          &&(x\in G_p\dif S_q(y)), \tag{2}\label{rows}\\
+   \theta(x,y)&=P_p(x)              &&(x\in N_p). \tag{3}\label{neg}
+\end{align}
+Clauses \eqref{cover}--\eqref{neg} apply between old and new points.
+Within a block added in one step, only the condition axioms apply.
+Transitivity follows by considering when $y$ was added. Its promise stays
+fixed, and the positive set in \eqref{rows} can only increase.
+
+\lead{Growth}
+The empty condition is allowed. Add a single positive $y$ above any
+given bound and all of $D_p$ by setting $\theta(x,y)=G_p$ for
+$x\in G_p$ and $\theta(x,y)=P_p(x)$ for $x\in N_p$. Take $S_q(y)=G_p$.
+All new pairs of positive points are safe.
+
+\begin{lemma}[Recovery]\label{lem:recovery}
+If $p_0\preceq p_1\preceq\cdots$ and $A=\bigcup_sG_{p_s}$ is infinite,
+then $\Theta(A)\subseteq A$ and \eqref{eq:R} holds.
+\end{lemma}
+\begin{proof}
+Each pair in $A$ occurs together at a finite stage, so $\Theta(A)\subseteq A$.
+Let $X\in\infsub A$ and $m\in A\dif\Theta(X)$. Write $S(x)$ for the fixed
+promise of $x\in A$. For every $x\in X$ we have $m\notin S(x)$.
+Otherwise a point $y\in X$ added after a stage containing $x$ would give
+$m\in\theta(x,y)$ by \eqref{cover}.
+
+Now fix any $a\in A$ and take a stage $p$ containing $m$ and $a$ positively.
+Choose $y\in X$ added later. Since $m\notin S(y)$, clause \eqref{rows} gives
+$a\in G_p\subseteq\theta(m,y)$. Thus adjoining $m$ recovers every $a\in A$.
+Safety gives the other inclusion.
+\end{proof}
+
+\newpage
+\section{Resetting a condition and copying a block}\label{sec:reset}
+The obstacle to \eqref{eq:D} is that progress for another requirement can
+change which future pairs are allowed. We retain a finite set $C$ of shared
+positive points. On each visit we rebuild an auxiliary condition with
+positive set exactly $C$. A chosen marker is positive in the main condition
+and negative in the auxiliary one.
+
+\lead{Shared set}
+Fix a base $p$, a current condition $q\ext p$, and a marker $n$. We say
+$C$ is shared for $(p,q,n)$ when
+\[
+ G_p\subseteq C\subseteq G_q,\qquad n\in G_q\dif C,\qquad
+ \Theta(C)\subseteq C,\qquad (\forall x\in C)\ S_q(x)\subseteq C.
+\]
+This holds initially for $C=G_p$ after adding $n$ by growth.
+It persists with $C$ fixed under \emph{every} further extension of $q$.
+
+\begin{lemma}[Reset and copy]\label{lem:reset}
+Suppose $C$ is shared for $(p,q,n)$. There is an $r\ext p$ with
+$G_r=C$ and $n\in N_r$ such that for each $t\ext r$ there is a $u\ext q$
+with $G_u=G_q\cup G_t$ for which $G_t$ is shared for $(p,u,n)$.
+\end{lemma}
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{reset-copy.pdf}\\[-1pt]
+\parbox{.94\linewidth}{\small\color{slate}
+Here $E=G_q\dif C$ contains the marker. The reset makes $E$ negative.
+The new block $D=G_t\dif C$ can then be added to $q$ with $E$ still positive.}
+\end{center}
+
+\begin{proof}
+Set $G_r=C$ and $N_r=N_q\cup E$. Retain the promises on $G_p$,
+set $S_r(x)=C$ on $C\dif G_p$, retain $P_q$ on $N_q$, and put
+\[
+                         P_r(x)=G_q\qquad(x\in E).
+\]
+The shared-set hypotheses give safety. Clauses \eqref{cover} and
+\eqref{neg} over $p$ are inherited from $q$. Clause \eqref{rows} is vacuous
+since the new promises contain $G_p$. Thus $r\ext p$.
+
+Let $t\ext r$. All points of $D$ exceed every point of $D_r=D_q$.
+Adjoin $D$ to $q$ as one block, retaining all old data, adding no negatives,
+and setting $S_u(y)=G_t$ on $D$. For $x\in C$ and $y\in D$ we have
+$S_q(x)\subseteq S_r(x)\subseteq\theta(x,y)$ and $x\in S_u(y)$.
+For $x\in E$ the prescription gives $\theta(x,y)=G_q$, as required for
+both \eqref{cover} and \eqref{rows}. Old negative prescriptions hold by
+$t\ext r$. Safety follows from $q$ and $t$ for pairs internal to their
+positive sets and from $\theta(x,y)=G_q$ for the remaining pairs.
+
+Hence $u\ext q$. The set $G_t$ omits $n$ and is safe. For $x\in C$, the promise
+$S_u(x)=S_q(x)$ is contained in $C$. For $x\in D$ it equals
+$G_t$. Thus $G_t$ is shared.
+\end{proof}
+
+\newpage
+\section{Meeting every pair of operators}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+List all pairs $(W,J)$ of enumeration operators. The requirement for a
+pair is its instance of \eqref{eq:D}. When the current condition is $p$,
+initialize the pair by considering the following alternatives in order.
+
+\lead{Bounded image}
+Suppose there are $q\ext p$ and $b$ such that
+\[
+          (\forall t\ext q)\quad W(G_t)\subseteq[0,b].
+\]
+Pass to $q$. Along any resulting chain $W(A)$ is finite, by finite use.
+
+\lead{Permanent error}
+Otherwise, if some $q\ext p$ satisfies
+\[
+                      N_q\cap J(W(G_q))\ne\varn ,
+\]
+pass to $q$. The offending output belongs to $J(W(A))$ by monotonicity
+and is excluded from $A$. If $W(A)$ is infinite, take $Y=W(A)$.
+
+\lead{An omitted marker}
+In the remaining case, for every $r\ext p$ we have both
+\begin{align*}
+   &(\forall b)(\exists t\ext r)(\exists z>b)\ z\in W(G_t),\\
+   &N_r\cap J(W(G_r))=\varn .
+\end{align*}
+Add a fresh positive marker $n$, set $C=G_p$, and keep this requirement
+active. At any later visit let $q$ be the current condition. The set $C$
+is still shared for $(p,q,n)$. Apply Lemma~\ref{lem:reset} to obtain $r$.
+Since $G_r=C$ and $n\in N_r$, the second property gives
+\[
+                               n\notin J(W(C)).
+\]
+Use the first property to choose $t\ext r$ with an element of $W(G_t)$
+above the current stage number. Copy its block into $q$, passing to the
+resulting $u$, and replace $C$ by $G_t$. This preserves the shared-set
+hypotheses, so the same exclusion holds for the enlarged $C$ by a fresh
+reset. Only the shared sets need to grow by inclusion. Each auxiliary
+condition need only extend the original base $p$.
+
+\lead{The limit}
+Starting with the empty condition, at stage $s$ initialize pair $s$,
+visit each active pair among the first $s+1$, and add one further positive
+point. This gives a chain with infinite positive union $A$. The growth and
+all intervening visits preserve the shared sets of the other requirements.
+
+For any permanently active pair, let $C_0\subseteq C_1\subseteq\cdots$
+be its successive shared sets. Then $Y=\bigcup_j W(C_j)$ is an infinite
+subset of $W(A)$. Every finite subset of $Y$ lies in some $W(C_j)$, so
+$n\notin J(Y)$. But $n\in A$. This verifies \eqref{eq:D} in the last
+case as well. Lemma~\ref{lem:recovery} gives \eqref{eq:R}.
+\end{proof}
+
+
+\newpage
+\renewcommand{\running}{Finite decompositions}
+\section{Allowing finitely many local procedures}\label{sec:finite}
+We now give a separate, arithmetically bounded construction.
+A \emph{finite decomposition} of $B$ in the sense of Em
+\cite[Definition 4.16]{em} covers $B$ by finitely many sets $B_i$, each
+with a fixed procedure recovering $B$ from every infinite subset of $B_i$.
+The pieces need not be computable. We allow overlaps and finite pieces.
+
+\begin{theorem}\label{thm:strong}
+There is an infinite $\Pi^0_2$ set $A$ with the recovery property of
+Theorem~\ref{thm:main} such that whenever $W(A)$ is infinite, there are no
+$k\ge1$, operators $\Gamma_0,\ldots,\Gamma_{k-1}$, and cover
+$W(A)=\bigcup_{i<k}B_i$ satisfying
+\[
+          (\forall i<k)(\forall Y\in\infsub{B_i})\quad\Gamma_i(Y)=A .
+\]
+In particular, no representative of the degree of $A$ has a finite
+decomposition by enumeration operators.
+\end{theorem}
+
+For the last assertion compose each local procedure for $B=W(A)$ with a
+fixed reduction of $A$ to $B$. Taking $W$ to be the identity yields an
+affirmative answer to \cite[Question 4.17(5)]{em}. Corollary~\ref{cor:degree}
+already answers part (3) affirmatively.
+
+\lead{A numerical test for a cover}
+Fix the $k$ operators. We may arrange $\Gamma_i(\varn)=\varn$ by augmenting
+each rule with one extra input in every possible way. This preserves
+the value on nonempty sets. For $S\subseteq\oo$, a coloring $d:F\to k$
+\emph{avoids} $S$ if $\Gamma_i(d^{-1}(i))\cap S=\varn$ for each $i<k$.
+
+For infinite $X$, let $c_X(S)$ be the greatest $h\le k$ such that on a
+tail of $X$ there are $h$ colorings avoiding $S$ whose colors at each point
+are pairwise distinct. The empty tuple is allowed. A nonempty finite set
+$F$ is an \emph{$(S,h)$-obstruction} if no such tuple exists on $F$.
+For $1\le h\le k+1$,
+\begin{equation}
+ c_X(S)<h \ \Longleftrightarrow\
+ (\forall b)(\exists F\subseteq X\cap(b,\infty))\
+       F\text{ is an }(S,h)\text{-obstruction}. \tag{4}\label{compact}
+\end{equation}
+Indeed a tuple on a tail restricts to all its finite subsets. Conversely,
+the tuple constraints are closed in a product of finite spaces by finite
+use, so compactness applies. For c.e.\ $S$ the obstruction test on a given
+finite set is c.e. For each of the finitely many candidate tuples, wait
+for a forbidden output in some cell of some coloring.
+
+\begin{lemma}\label{lem:drop}
+If the cover in Theorem~\ref{thm:strong} exists, then for any infinite
+$X\subseteq W(A)$, set $S$ disjoint from $A$, and $n\in A$,
+\[
+                         c_X(S\cup\{n\})<c_X(S).
+\]
+\end{lemma}
+\begin{proof}
+Choose one covering color per point. Discard finite cells on a tail.
+This coloring avoids $S$ by monotonicity and the empty-input convention.
+Any coloring avoiding $n$ agrees with it only finitely often. Infinitely
+many agreements in one color would force $n$ as an output. Take a maximal
+tuple for $S\cup\{n\}$, remove the finitely many agreements on a shorter
+tail, and append the covering coloring.
+\end{proof}
+
+\newpage
+\section{A finite-injury construction}\label{sec:injury}
+\noindent\textit{Proof of Theorem~\ref{thm:strong}.}
+Use the conditions of Section~\ref{sec:conditions}. Split $\oo$ into
+computable columns so that the table realizes any finite prescription at
+arbitrarily large points of any specified column. Use one coordinate of the
+padding for the column and another for unbounded growth. Column $0$ is for
+ordinary growth. We work relative to $0'$.
+
+\lead{Records and columns}
+Effectively list the normalized requirements $(W,k,\Gamma_0,\ldots,\Gamma_{k-1})$.
+Keep a current condition $q$ and a list of initialized records indexed by
+$e<d$, in decreasing priority. Initially both are empty. Each initialization
+allocates a fresh nonzero column $H$ disjoint from the current finite domain.
+Write $U$ for the union of all columns allocated so far. Never reuse a
+column, even after cancellation. Ordinary growth and copying add no
+positives in $U$. The only exceptions to this prohibition are explicit
+marker placements by the owner of a column.
+
+A record is finished or active. An active record has a base $p$, a saved
+copy of all higher priority records at $p$, a marker $n\in H$, a shared
+set $C$ for $(p,q,n)$, and an integer $0\le j\le k$ counting replacements
+of its marker. Let $L$ be $H$ with its $j$ retired markers deleted.
+Maintain $G_q\cap H=\{n\}$. To initialize, save the current condition as
+$p$ and the higher records, set $j=0$, $L=H$, $C=G_p$, and adjoin a
+fresh positive $n\in H$ by growth.
+
+\lead{One round}
+At list length $d$, visit the active records in priority order.
+At a visit form the reset $r$ given by Lemma~\ref{lem:reset} and put
+$T=L\dif\{n\}$. Ask whether there exist $t\ext r$ and a nonempty finite $F$
+such that
+\begin{equation}
+ \begin{gathered}
+ (G_t\dif G_r)\cap U=\varn,\qquad F\subseteq W(G_t)\cap(d,\infty),\\
+ F\text{ is a }(T,j+1)\text{-obstruction}.
+ \end{gathered} \tag{5}\label{query}
+\end{equation}
+Use $0'$ to decide this c.e.\ question. Conditions and extension are decidable on their
+finite codes, $U,T$ have finite computable descriptions, and membership
+of the finite $F$ in the image requires only finitely many witnesses.
+
+On success, copy $G_t\dif C$ into $q$ as in Lemma~\ref{lem:reset} and
+replace $C$ by $G_t$. This is an ordinary extension and preserves the
+invariants of every other record. Continue the round.
+
+On failure, \emph{replace} $q$ by $r$. Restore the higher records saved at
+$p$, which are valid since $r\ext p$. Cancel all lower records, keeping
+$U$ unchanged. End this round after the following update.
+\begin{itemize}[label=$\bullet$]
+\item If $j=k$, mark this record finished. Every singleton is an
+$(T,k+1)$-obstruction, so the failed test bounds the image on all eligible
+extensions of $r$.
+\item If $j<k$, make $r$ the new base, save the restored higher records,
+increase $j$ by one, and delete $n$ from $L$. Keep $C=G_r$ and add a
+fresh marker in $L$. The retired marker is now negative.
+\end{itemize}
+If all visits succeed, adjoin a positive in column $0$, initialize record
+$d$, and begin the next round.
+
+\newpage
+\renewcommand{\running}{Verification of the construction}
+\tagline{PROOF OF THEOREM \ref{thm:strong} \quad / \quad CONTINUED}
+\lead{Stabilization}
+Each initialization lasts until cancellation by a higher priority failure.
+During its lifetime a record can fail at most $k+1$ times. Each of its
+failures cancels all lower records, so a later restoration by a lower record
+can lose recent growth of $C$ but can never undo the marker change or
+finished status. By induction on priority, each record has a final
+initialization and a final status. Indeed, after the last failure at higher
+priority the list must reach this index, since each complete successful
+round adds a record.
+
+Write $p_d^*$ for the condition immediately before placing the first
+marker at the final initialization of record $d$. These roots form a chain.
+Every replacement base extends its predecessor. A reset at index $e$ extends
+the current base of $e$ and so preserves each surviving root through index
+$e$. The extra growth in column $0$ before the next initialization ensures
+that the positive sets of the final roots grow strictly. Hence
+\[
+                           A=\bigcup_d G_{p_d^*}
+\]
+is infinite and satisfies the recovery conclusion of Lemma~\ref{lem:recovery}.
+
+\lead{Complexity}
+At each step enumerate into the complement all numbers at or below
+$\max D_q$ absent from $G_q$, doing nothing if $D_q$ is empty.
+An ordinary extension adds positives only above the old domain. A reset
+retains the domain and shrinks the positives. Thus a recorded absence
+persists. Each positive in a final root stays positive thereafter, and the
+final roots have unbounded maxima. This enumerates exactly $\overline A$
+relative to $0'$, so $A$ is $\Pi^0_2$.
+
+\lead{Preservation of a failed test}
+Fix a final initialization. At its last failure, if any, let $r$, $U_0$
+and $d_0$ denote the reset, the then allocated columns and the threshold.
+All lower records were canceled and their successors get fresh columns.
+No higher marker can change without canceling this initialization.
+Consequently the only positive point of $U_0$ that can be added after
+$r$ is this record's own replacement marker, if any. In the finished case
+all sufficiently late final roots are therefore eligible extensions of $r$
+in \eqref{query}. Since every singleton would witness an obstruction,
+$W(A)\subseteq[0,d_0]$ by finite use.
+
+\lead{An active record}
+Take its final parameters $p,j,n,L,T$. For sufficiently large $d$, let
+$C_d$ be its shared set saved at $p_d^*$. These sets increase with $d$.
+After $p_d^*$, every surviving reset is at an index $f\ge d$ and restores
+a copy containing at least the progress saved at $p_d^*$. This holds first
+for $f=d$ and is preserved each time a later snapshot is taken.
+By the successful rounds, $X=\bigcup_d W(C_d)\subseteq W(A)$ contains
+$(T,j+1)$-obstructions arbitrarily far out. Thus $X$ is infinite and
+$c_X(T)\le j$.
+
+If $j>0$, the last failed test was for $(L,j)$ at the current base $p=r$.
+Each $C_d$ is the entire positive set of an extension of $p$, by
+Lemma~\ref{lem:reset}. It omits $n$, so the preceding preservation argument
+makes this extension eligible for that failed test. No finite
+$(L,j)$-obstruction above $d_0$ can occur in $X$, since it would occur
+in some $W(C_d)$. Thus $c_X(L)\ge j$ by \eqref{compact}, also automatic
+for $j=0$. But $n\in A$, $T\cap A=\varn$ and $L=T\cup\{n\}$. Lemma~\ref{lem:drop}
+would give $c_X(L)<c_X(T)$, a contradiction. \hfill$\square$
+
+
+\newpage
+\renewcommand{\running}{Consequences of one-parameter recovery}
+\section{Where uniform recovery fails}\label{sec:closure}
+Return to any $A,\Theta$ satisfying Theorem~\ref{thm:main}. It is possible to
+say exactly where a particular uniform procedure fails on $A$.
+Use $\Theta^r$ for $r$-fold composition and let
+\[
+        \mathcal B=\{B\in\infsub A:B\ne A,\ \Theta(B)=B\}.
+\]
+
+\begin{theorem}\label{thm:structure}
+For every $X\in\infsub A$ the following alternatives are exhaustive.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Theta^3(X)=A$.
+\item $X$ is contained in a unique $B\in\mathcal B$, and
+$\Theta(X)=\Theta^3(X)=B$.
+\end{enumerate}
+Each member of $\mathcal B$ is UI via $\Theta$ and has enumeration degree
+strictly above that of $A$. Distinct members have finite intersection.
+In particular $\Theta^3(X)=A$ whenever $X\in\infsub A$ and $X\EE A$.
+\end{theorem}
+
+\begin{proof}
+First, $X\subseteq\Theta(X)$ for each $X\in\infsub A$. If some $x\in X$
+were missing, \eqref{eq:R} would give $\Theta(X)=\Theta(X\cup\{x\})=A$.
+All iterates thus increase and remain inside $A$, by safety.
+If $m\in\Theta^2(X)\dif\Theta(X)$ then
+\[
+              A=\Theta(X\cup\{m\})\subseteq\Theta^3(X)\subseteq A .
+\]
+Otherwise $\Theta(X)$ is already a fixed point.
+
+For $B\in\mathcal B$ and infinite $Y\subseteq B$, safety on $B$ gives
+$\Theta(Y)\subseteq B$. If $m\in B\dif\Theta(Y)$, then
+$A=\Theta(Y\cup\{m\})\subseteq\Theta(B)=B$, a contradiction.
+Hence $\Theta(Y)=B$. This proves uniqueness, almost disjointness and UI.
+Since $A$ is IE we have $A\EE B$, and Corollary~\ref{cor:degree} for
+this witness rules out $B\EE A$. In case (ii), $B=\Theta(X)\EE X$,
+which proves the final assertion.
+\end{proof}
+
+\lead{How many exceptions are necessary}
+For every finite $F\subseteq A$ and every infinite $H\subseteq A$ with
+$H\EE A$, there exists $B\in\mathcal B$ containing $F$ and meeting $H$
+infinitely often. Indeed choose $W$ with $W(A)=H$ and apply
+\eqref{eq:D} to
+\[
+                        J(Y)=\Theta^3(Y\cup F).
+\]
+The exceptional $Y\in\infsub H$ yields just such a $B$ by
+Theorem~\ref{thm:structure}. In particular, given finitely many members
+$B_1,\ldots,B_s$, take $F$ to contain a point of $A\dif B_i$ for every $i$.
+The resulting $B$ differs from all of them and meets each in a finite set.
+Hence $\mathcal B$ is infinite, and no finite subfamily covers $A$.
+
+\lead{Interpretation}
+The operator $\Theta^3$ succeeds on all infinite $X\subseteq A$ of the same
+enumeration degree as $A$. If $X\in\infsub A$ and $\Theta^3(X)\ne A$,
+then $X$ has strictly higher degree. Separately, \eqref{eq:D}
+rules out uniformity on any equivalent representative.
+
+\newpage
+\renewcommand{\running}{Formal verification and references}
+\section{Formal verification and context}
+\lead{Scope}
+The accompanying Lean 4 development checks the existence theorem in
+Section~\ref{sec:main}, its degree corollary and the fixed-point argument
+in Section~\ref{sec:closure}. The finite-injury refinement in
+Sections~\ref{sec:finite}--\ref{sec:injury} is a separate written proof.
+The main theorem has no assumptions about the existence of a table,
+a generic chain or an enumeration of operators.
+
+\lead{Operators}
+The file \ttt{EnumerationOperators.lean} represents a rule by a number
+and a finite list, allowing repeated inputs and the empty list. An operator
+is a computable function that emits at most one rule at each stage.
+\ttt{EnumerationPresentation.lean} proves equivalence with c.e.\ rule
+sets. \ttt{Composition.lean} constructs composition.
+\ttt{SeparationTables.lean} constructs the computable table with the
+two-input operator and proves the required extension property.
+
+\lead{Scheduling}
+In \ttt{SeparationSchedule.lean} every tuple $(W,J,n,C,b)$ with finite $C$
+is scheduled arbitrarily late, using a list for $C$. A request is pending
+if some base witnesses the third case in Section~\ref{sec:proof} with the
+indicated marker and shared set. Pending requests persist under extension.
+At a scheduled visit a pending request advances to a larger or equal shared
+set with an output above $b$. Iteration extracts the nested witnesses
+used in the proof. The construction need not compute which case holds.
+
+\lead{Entry point}
+In the namespace \ttt{EnumerationResearch}, the file
+\ttt{Research/Separation.lean} contains the degree conclusion. In mathematical notation this is
+\[
+ \exists A\ \bigl(\IE(A)\ \land\
+       \forall B\ (B\EE A\ \longrightarrow\
+                    A\EE B\ \longrightarrow\ \neg\UI(B))\bigr).
+\]
+The script rebuilds all local modules in a fresh directory and checks the aggregate imports with \ttt{--trust=0}.
+Lean reports only propositional extensionality, classical choice and
+quotient soundness as axioms of the separation theorem.
+
+\lead{Relation to earlier work}
+The finite conditions are motivated by the use of computable finite-set
+tables in \cite[Section 5.5]{jac}. The requirements in \eqref{eq:D} are
+related to those in Em's construction of a degree containing no IE set
+\cite[Theorem 3.2]{skips}. Here the shared sets allow each proposed
+uniform procedure to fail on its own input, preserving IE. The complexity
+bound in Theorem~\ref{thm:strong} is sharp in the following sense.
+Every $\Sigma^0_2$ set has UI degree, as explained immediately before
+\cite[Theorem 3.2]{skips}.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{em} T. Em.
+\href{https://arxiv.org/abs/2602.11134}{On sets that encode themselves}.
+arXiv:2602.11134, 2026.
+\bibitem{skips} T. Em.
+\href{https://arxiv.org/abs/2610.14399}{Controlling the skips of arithmetic sets}.
+arXiv:2610.14399, 2026.
+\bibitem{jac} J. Jacobsen-Grocott.
+\href{https://web.math.wisc.edu/logic/theses/jacobsen.pdf}{Structural and topological aspects of the enumeration and hyperenumeration degrees}.
+Ph.D.\ thesis, University of Wisconsin--Madison, 2024.
+\bibitem{li} A. Li.
+\href{https://doi.org/10.1017/jsl.2023.95}{Introenumerability, autoreducibility, and randomness}.
+\emph{Journal of Symbolic Logic} \textbf{91} (2026), 617--625.
+\end{thebibliography}
+\endgroup
+\end{document}

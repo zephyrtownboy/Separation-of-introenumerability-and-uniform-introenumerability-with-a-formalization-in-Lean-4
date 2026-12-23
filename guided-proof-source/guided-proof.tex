@@ -1,0 +1,584 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath,amssymb,graphicx,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=16pt,headsep=7mm]{geometry}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\definecolor{ink}{HTML}{152F4B}
+\definecolor{jade}{HTML}{006659}
+\definecolor{slate}{HTML}{465E72}
+\definecolor{wash}{HTML}{EAF5F1}
+\usepackage[colorlinks=true,linkcolor=jade,urlcolor=jade,bookmarksopen=true,
+ pdftitle={Separating introenumerable and uniformly introenumerable degrees},
+ pdfsubject={A guided proof in computability theory}]{hyperref}
+\newcommand{\partnamehere}{The degree problem}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Introenumerability \quad / \quad A guided proof}
+\fancyhead[R]{\sffamily\small\color{jade}\partnamehere}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Enumeration degrees}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{lead}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus .3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.07}
+\setlist{leftmargin=1.7em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\raggedbottom
+\newcommand{\pageof}[3]{\newpage\renewcommand{\partnamehere}{#1}%
+ \pdfbookmark[1]{#2}{#3}\noindent{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+ \color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\fig}[2]{\par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\par}
+\newcommand{\ee}{\leq_{\mathrm e}}
+\newcommand{\eqe}{\equiv_{\mathrm e}}
+\newcommand{\ext}{\succeq}
+\newcommand{\dif}{\smallsetminus}
+\newcommand{\Inf}[1]{[#1]^\omega}
+\newcommand{\rul}[1]{{\sffamily\bfseries\color{jade}#1}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{lead}
+\pdfbookmark[1]{The separation theorem}{start}
+{\sffamily\small\bfseries\color{jade}COMPUTABILITY THEORY \qquad / \qquad A GUIDED PROOF\par}
+\vspace{5pt}
+{\color{ink}\bfseries\fontsize{20.74}{26}\selectfont
+Separating introenumerable and\\
+uniformly introenumerable degrees\par}
+\vspace{3pt}
+\note{\textbf{Theorem.} There is an infinite set $A$ that is introenumerable, yet no set in its enumeration degree is uniformly introenumerable.}
+
+Suppose a list contains infinitely many distinct members of $A$ and
+no numbers outside $A$. Its entries may repeat, appear in any order,
+or omit some members of $A$ altogether. The aim is to enumerate
+all of $A$ from this list.
+
+\sub{Enumeration operators}
+An \emph{enumeration operator} is a computably enumerable (c.e.) list of
+rules $(a,F)$, where $a$ is a natural number and $F$ is finite. A program
+can list the rules. The rule $(17,\{2,5\})$ says to output $17$ as soon
+as both $2$ and $5$ have appeared. A rule with $F=\varnothing$ needs no
+input. There is no rule that waits for a number to \emph{never} appear.
+
+If $X$ is the set of numbers that appear, the output of $W$ is
+\[
+  W(X)=\{a:\text{some rule }(a,F)\text{ of }W\text{ has }F\subseteq X\}.
+\]
+Write $A\ee X$ if $W(X)=A$ for some such $W$. Two sets have the same
+enumeration degree, written $A\eqe B$, if each is reducible to the other.
+
+\sub{Where the quantifiers change}
+Write $\Inf A$ for the infinite subsets of $A$. For an infinite $A$,
+\[
+\begin{aligned}
+ \text{introenumerable (IE)} &\quad
+   (\forall X\in\Inf A)(\exists W)\quad W(X)=A,\\
+ \text{uniformly IE (UI)} &\quad
+   (\exists W)(\forall X\in\Inf A)\quad W(X)=A .
+\end{aligned}
+\]
+In the first line the choice of program may depend on $X$, and no
+algorithm for choosing it is required. In the second line one
+program must work for every $X$.
+
+A degree is IE or UI if it \emph{contains} a set with the stated property.
+Even if $A$ is IE and fails to be UI, its degree might contain another
+representative that is UI. We must exclude every such representative.
+
+\sub{The plan}
+First we express this requirement in terms of pairs of programs.
+Then we give rules for building $A$ that guarantee IE regardless of our
+later choices. Finally we make those choices to defeat every pair.
+Pages 7--8 are the heart of the proof. Page 9 works through an example.
+
+\pageof{The degree argument}{A requirement for each pair of operators}{target}
+Suppose an IE set $A$ and a UI set $B$ have the same enumeration
+degree. Then there are three operators satisfying
+\[
+       W(A)=B,\qquad V(B)=A,\qquad
+       U(Y)=B\quad\text{for every }Y\in\Inf B.
+\]
+The last two can be combined into one program $J=V\circ U$.
+\fig{.9}{composition.pdf}
+It follows that $J(Y)=A$ for every infinite $Y\subseteq W(A)$. This
+observation lets us handle all possible changes of coding at once.
+
+\note{\textbf{Our target for each pair $W,J$.} Either $W(A)$ is finite, or
+there is an infinite $Y\subseteq W(A)$ with $J(Y)\ne A$.\par
+\smallskip
+We are allowed to choose a different $Y$ for each pair.}
+
+Taking $W$ to be the identity would exclude uniformity of $A$ itself.
+Running through \emph{all} $W$ is what excludes every UI representative.
+
+\sub{Three elementary facts that we will use}
+\lead{Monotonicity}
+If $X\subseteq X'$, then $W(X)\subseteq W(X')$. A rule that has
+already seen all its inputs cannot lose them when more are supplied.
+
+\lead{Finite use}
+If $X_0\subseteq X_1\subseteq\cdots$, then
+\[
+                 W\Bigl(\bigcup_s X_s\Bigr)=\bigcup_s W(X_s).
+\]
+For the nontrivial inclusion, take a rule giving an output on the left.
+Each member of its finite support $F$ appears at some stage. The largest
+of these stages works for the entire rule. An empty support works at
+stage zero. This argument also explains why the sets must be increasing.
+
+\lead{Composition}
+To produce a rule for $V\circ U$, take a rule $(a,F)$ of $V$ and, for
+each $b\in F$, one rule $(b,D_b)$ of $U$. Issue $(a,\bigcup_{b\in F}D_b)$.
+We can list all these finite combinations. If the combined rule fires, every
+$b\in F$ belongs to $U(X)$, giving $a\in V(U(X))$. Conversely, if
+$a\in V(U(X))$, take its witnessing $F$ and a witness for each $b\in F$.
+These give a combined rule that fires on $X$.
+
+{\small\color{slate}A useful caution. $W(F)$ can be infinite even if $F$ is finite.
+For example, a program can output all natural numbers using empty supports.}
+
+\pageof{The recovery idea}{How one extra number can be enough}{idea}
+We first design a way of building sets that are automatically IE. Later
+we will use the freedom left in this design to defeat the pairs on page 2.
+
+\sub{A table that can realize any finite request}
+Fix a computable table $\theta(x,y)$ of finite sets for $x<y$.
+Think of $y$ as coding a finite list of pairs $(x,a)$. The entry
+$\theta(x,y)$ consists of all $a$ listed with that $x$. Use a standard
+computable coding of a list together with an extra number which the
+table ignores.
+
+For example, to obtain $\theta(2,y)=\{5,8\}$ and
+$\theta(7,y)=\{1\}$, encode the list
+\[
+                 (2,5),\quad(2,8),\quad(7,1).
+\]
+Changing the ignored number gives infinitely many different codes, hence
+arbitrarily large $y$. The same argument works for \emph{any} finite
+number of rows with arbitrary finite values, including empty values.
+
+The table is fixed for the entire proof. Whenever we prescribe the entries
+of a new column, we are choosing a number $y$ whose code already gives
+those entries.
+
+\sub{The program available to every infinite subset}
+Define
+\[
+       \Theta(X)=\bigcup_{\substack{x,y\in X\\x<y}}\theta(x,y).
+\]
+For every $a\in\theta(x,y)$ issue the rule $(a,\{x,y\})$. Thus $\Theta$
+really is an enumeration operator. We design $A$ so that
+$\Theta(A)\subseteq A$ and the following implication holds.
+
+\note{For $X\in\Inf A$, if $m\in A$ is missing from $\Theta(X)$, then
+\[
+                          \Theta(X\cup\{m\})=A .
+\]
+\textbf{Any} missing member of $A$ will do.}
+
+If $\Theta(X)=A$, we are done. Otherwise take
+one such $m$. Build a program by deleting $m$ from the support of every
+rule of $\Theta$. For instance, a rule needing $\{m,12\}$ now needs only
+$\{12\}$. On input $X$ this new program produces exactly
+$\Theta(X\cup\{m\})$. It is an ordinary enumeration operator with a
+single integer built into its code.
+
+We have no way in general to recognize a missing output by waiting.
+IE permits this choice of program to depend on $X$.
+
+\sub{The role of a missing number}
+If every new $y$ paired with every old $m\in A$ gave all the points
+already in $A$ at that stage, then $\Theta$ would work uniformly.
+We allow the pair $(m,y)$ to give less, provided $y$ promises to
+reveal $m$ when paired with any later point.
+
+\pageof{The construction}{The rules for adding new points}{conditions}
+We build $A$ by finite steps. A \emph{condition} $p$ is a record of
+decisions made so far. It consists of two disjoint finite sets and two
+assignments of finite sets.
+\begin{itemize}[label=$\bullet$]
+\item $G_p$ consists of the numbers already put into $A$. Require
+$\Theta(G_p)\subseteq G_p$. Call this \emph{safety}.
+\item $N_p$ consists of numbers explicitly kept out of $A$.
+\item For $x\in G_p$, a promise $S_p(x)\subseteq G_p$ specifies which
+outputs $x$ must give when paired with any later positive point.
+\item For $x\in N_p$, a prescription $P_p(x)$ is any finite set.
+It specifies the exact value of that row in later columns.
+\end{itemize}
+The last item may seem strange. Pairs involving an excluded $x$ can
+never fire on a subset of $A$. This leaves us free to arrange their
+values for use in a different condition on pages~7--8.
+
+\sub{Extension of conditions}
+Write $q\ext p$ if $G_p\subseteq G_q$, $N_p\subseteq N_q$, the old
+promises and prescriptions are unchanged, and every $y\in G_q\dif G_p$
+exceeds all of $G_p\cup N_p$ and obeys these three rules.
+\begin{align}
+   S_p(x)&\subseteq\theta(x,y) &&\text{for }x\in G_p, \tag{1}\\
+   G_p&\subseteq\theta(x,y) &&\text{for }x\in G_p\dif S_q(y), \tag{2}\\
+   \theta(x,y)&=P_p(x) &&\text{for }x\in N_p. \tag{3}
+\end{align}
+Rule (1) honors the promise of the \emph{old} point $x$. Rule (2)
+looks at the promise of the \emph{new} point $y$. If $y$ does not promise
+$x$, then pairing $x$ with $y$ must give the whole old positive set.
+This is the rule that makes the single missing parameter work.
+
+There is no bound on the values of $P_p(x)$ besides finiteness. The
+matching rule (3) applies only to positives added \emph{after} the
+prescription is made.
+
+We may add several points at once. The three rules compare old points
+with new ones. Pairs within the new block must satisfy safety, but
+there is no order of entry within the block.
+
+\lead{We can always grow}
+Start from the empty record. Given $p$, choose a fresh $y$ as large as
+desired with $\theta(x,y)=G_p$ on $G_p$ and $\theta(x,y)=P_p(x)$ on
+$N_p$. Add $y$ positively with $S_q(y)=G_p$. The rows have disjoint
+domains, all required values are finite, and all new positive pairs are
+safe. In detail, (1) holds since $S_p(x)\subseteq G_p$.
+In (2) there is no old point outside $S_q(y)$, and (3) holds by our
+choice of $y$. The table on page 3 guarantees this choice.
+
+\pageof{The recovery proof}{Why every infinite limit is IE}{recover}
+Take any sequence of conditions, each extending the preceding one.
+Suppose $A=\bigcup_s G_{p_s}$ is infinite. We prove the recovery
+property on page 3 before worrying about the choice of this sequence.
+
+\lead{A point added much later still obeys the rules}
+Extension is transitive. For example, if $p\preceq q\preceq r$ and
+$y$ entered in $q$, its promise stays unchanged in $r$. If it entered
+only in $r$, rule (2) applied over $q$ gives all of $G_q$, hence all of
+$G_p$, for any old $x$ omitted from its promise. The other rules carry
+over because old assignments stay fixed. We may therefore write $S(x)$
+for the permanent promise of $x\in A$.
+
+\lead{No wrong answers}
+Any pair of elements of $A$ is present together at some finite stage.
+Safety there shows $\Theta(A)\subseteq A$. The same bound holds for
+$\Theta(X)$ whenever $X\subseteq A$.
+
+\sub{Suppose an infinite $X\subseteq A$ misses an output $m\in A$}
+Here and below, \emph{misses} means $m\notin\Theta(X)$.
+We will use the two positive rules in turn.
+
+\rul{Step 1}\quad \textbf{No member of $X$ promises $m$.}
+Fix $x\in X$ and wait for a stage $p$ containing $x$. Since $G_p$ is
+finite and $X$ is infinite, some $y\in X$ enters later. Then $x<y$ and
+\[
+                   S(x)\ \overset{(1)}{\subseteq}\ \theta(x,y)
+                      \ \subseteq\ \Theta(X).
+\]
+So $m\notin S(x)$. This holds for \emph{every} $x\in X$.
+
+\rul{Step 2}\quad \textbf{Pairing $m$ with $X$ recovers everything.}
+Take any desired output $a\in A$. Choose a stage $p$ containing both
+$a$ and $m$ positively, then choose $y\in X$ entering after $p$.
+By Step 1, $m\notin S(y)$. Now $m<y$ and
+\[
+             a\in G_p\ \overset{(2)}{\subseteq}\ \theta(m,y)
+                    \ \subseteq\ \Theta(X\cup\{m\}).
+\]
+This gives every $a\in A$. Safety gives the reverse inclusion.
+
+\note{We have proved $\Theta(X\cup\{m\})=A$. The program uses only
+the table and $m$. It never needs to read the promises or the history of
+the construction. From now on, \textbf{any} infinite positive union along a chain is IE.}
+
+\sub{The role of infinitude}
+For each desired output $a$ we may choose a different, sufficiently late
+$y$. A finite $X$ could run out of points. An infinite $X$ always has
+a point beyond any fixed stage, even if the points are very sparse.
+
+\pageof{One pair of operators}{Three ways to defeat a proposed decoder}{cases}
+Fix $W,J$. Let $p$ be the current condition, which we call the
+\emph{base} for this pair. Remember our target. If $W(A)$ is infinite,
+we need just one infinite $Y\subseteq W(A)$ on which $J$ fails to
+enumerate $A$.
+
+\sub{Case 1. A finite bound on the image}
+Suppose there are an extension $q\ext p$ and a number $b$ such that
+\[
+            \text{for every }t\ext q,\qquad W(G_t)\subseteq[0,b].
+\]
+Move to $q$. Every subsequent stage obeys this bound. By finite use,
+$W(A)\subseteq[0,b]$ as well. We have finished with this pair.
+
+\sub{Case 2. A false positive from $J$}
+Suppose Case 1 fails and some $q\ext p$ satisfies
+\[
+                        N_q\cap J(W(G_q))\ne\varnothing .
+\]
+Move to $q$. A number in this intersection stays outside $A$
+and stays in $J(W(A))$ by monotonicity. If $W(A)$ is infinite we can
+take $Y=W(A)$ itself. Again we are finished.
+
+\sub{Case 3. Neither shortcut is available}
+Negating the first two cases gives two facts about \emph{every}
+extension $r\ext p$. These include extensions we will use only
+temporarily.
+\note{\textbf{Large outputs.} For each bound $b$ some $t\ext r$ has
+an element of $W(G_t)$ above $b$.\par\smallskip
+\textbf{No false positives on excluded points.} We have
+$N_r\cap J(W(G_r))=\varnothing$.}
+
+Notice that the first fact only gives us a choice of a suitable
+extension. It does not say $W$ is infinite along every chain. We will
+need to keep making such choices.
+
+We will make $J$ fail by \emph{omitting} a true output. Add a new positive
+point $n$ by the growth step on page 4. It stays in $A$ forever. We want
+an increasing sequence of finite sets $C_i\subseteq A$ such that
+\[
+      n\notin J(W(C_i))\quad\text{for all }i,\qquad
+      \bigcup_i W(C_i)\ \text{is infinite}.
+\]
+If we can do this, the union will be our $Y$. The difficulty is that we
+want to use the second boxed fact with $n$ \emph{excluded}, whereas the
+actual construction has already put $n$ \emph{in}. We now build a second
+condition for just this purpose.
+
+
+\pageof{The key lemma, first half}{How to exclude the marker temporarily}{reset}
+Keep the base $p$ fixed. Write $q$ for the current main condition. It
+extends $p$ and contains the marker $n$ positively. It may have grown
+considerably since we added $n$, because we have other pairs to handle.
+
+Simply omitting $n$ from a set $C$ would not prevent an operator from
+outputting $n$. We need $C$ to occur as the entire positive part of
+a legal extension of $p$ that excludes $n$. To arrange this, keep a
+finite \emph{shared set} $C$ with the following properties.
+\[
+ \begin{gathered}
+     G_p\subseteq C\subseteq G_q,\qquad n\in G_q\dif C,\\
+     \Theta(C)\subseteq C,\qquad S_q(x)\subseteq C\quad(x\in C).
+ \end{gathered}
+\]
+Initially take $C=G_p$. All four properties hold, and they continue
+to hold with $C$ unchanged under any extension of $q$. In particular,
+the last property persists because old promises cannot be changed.
+
+\sub{Build the auxiliary condition $r$}
+Put $E=G_q\dif C$. These are the main positive points we leave out
+of the auxiliary positive set. In particular $n\in E$. Set
+\[
+                 G_r=C,\qquad N_r=N_q\cup E.
+\]
+Keep $S_p$ on $G_p$ and put $S_r(x)=C$ for $x\in C\dif G_p$.
+Keep $P_q$ on $N_q$. For the newly excluded points choose
+\[
+                         P_r(x)=G_q\qquad(x\in E).
+\]
+In particular $n\in N_r$. This choice makes every future pair $(n,y)$
+output the whole of $G_q$. There is no safety problem in $r$, because
+$n$ is absent from $G_r$, so this pair cannot fire there.
+
+\sub{Verification that $r\ext p$}
+The two new sets are disjoint. Safety is precisely $\Theta(C)\subseteq C$,
+and all promises lie inside $C$. The old data of $p$ are retained.
+Every $y\in C\dif G_p$ already belonged to $G_q\dif G_p$. Thus it is
+large enough and satisfies (1) and (3) over $p$, because $q\ext p$.
+For (2), $S_r(y)=C$ contains every member of $G_p$. There is no
+$x\in G_p\dif S_r(y)$ to check. Hence $r\ext p$.
+
+\note{Now apply Case 3 at $r$. Since $n\in N_r$ and $G_r=C$, we get
+\[
+                         n\notin J(W(C)).
+\]
+The set $J(W(C))$ depends only on $C$, so this conclusion holds
+regardless of which condition we used to prove it.}
+
+The main condition is still $q$. We never remove $n$ from it. The two
+conditions $q$ and $r$ extend the same base $p$ in different directions.
+
+\pageof{The key lemma, second half}{Copying the new points back}{copy}
+Fix any bound $b$. By Case 3 applied at $r$, choose $t\ext r$ with
+some element of $W(G_t)$ greater than $b$. We want to make $G_t$ our
+next shared set. Write $D=G_t\dif C$ for the new positive points.
+
+\fig{.87}{reset-copy.pdf}
+{\small\color{slate}The horizontal arrows are extensions. The vertical arrows describe
+how we build the auxiliary condition and how we use the answer it gives.}
+
+Since $G_r\cup N_r=G_q\cup N_q$, all of $D$ lies above the entire old
+main domain. Form $u$ by keeping the data of $q$ and adding $D$ in one
+block. Use
+\[
+       G_u=G_q\cup D,\qquad N_u=N_q,\qquad
+       S_u(y)=G_t=C\cup D\quad(y\in D).
+\]
+We copy the numbers themselves. Their table entries are already fixed.
+We are free to choose their new promises over $q$.
+We also leave behind any new negatives introduced by $t$. We need $u$
+to extend $q$, and $q$ already specifies all its own negative rows.
+
+\sub{Check each possible old point against a new $y\in D$}
+\lead{If $x\in C$}
+We have $S_q(x)\subseteq S_r(x)$, since the promises agree on $G_p$
+and $S_r(x)=C$ elsewhere in $C$. By (1) for $t\ext r$ this gives
+$S_q(x)\subseteq\theta(x,y)$. Rule (2) asks nothing since $x\in S_u(y)$.
+
+\lead{If $x\in E$}
+Here $x\notin S_u(y)$, so (2) requires all of $G_q$. This is exactly
+what we arranged. By (3) on the auxiliary side,
+$\theta(x,y)=P_r(x)=G_q$. This covers $S_q(x)$ as well.
+
+\lead{If $x\in N_q$}
+Its prescription was kept in $r$, so $t\ext r$ gives (3) over $q$.
+
+For safety, pairs inside $G_q$ are safe by $q$, and pairs inside
+$C\cup D$ by $t$. The only remaining pairs go from $E$ to $D$, and
+their output is $G_q$. Thus $u\ext q$.
+
+Finally $G_t$ contains $G_p$, omits $n$ and is safe. Old promises on
+$C$ stay inside $C$, and the new ones equal $G_t$. So $G_t$ is shared
+and the argument can be repeated. If $D$ is empty, $W(C)$
+already has a sufficiently large output. No change is needed.
+
+
+\pageof{A worked example}{Two visits to the same requirement}{examplepage}
+Take $W$ to be the identity and $J=\Theta$. This pair tests whether
+$\Theta$ alone enumerates $A$ from every infinite subset.
+This is Case 3. We can always add a larger positive point, and safety
+prevents $\Theta$ from outputting an excluded point.
+
+Let the base have $G_p=\{a\}$, $S_p(a)=\{a\}$ and no negatives. Add
+the marker $n$ with $\theta(a,n)=S(n)=\{a\}$. Choose successive points
+$a<n<b<d<e$ using the table. Green points are shared. Blue points
+belong only to the main positive set. Outlines mark additions.
+\fig{.88}{example.pdf}
+
+\lead{First visit}
+The auxiliary positives are $\{a\}$. Exclude $n$ with prescription
+$\{a,n\}$. Choose $b$ with
+\[
+                   \theta(a,b)=\{a\},\qquad \theta(n,b)=\{a,n\}.
+\]
+The auxiliary promise of $b$ can be $\{a\}$. When copying $b$ to the
+main side, set $S(b)=\{a,b\}$. Now $C=\{a,b\}$.
+
+\lead{An intervening move}
+Add $d$ by the ordinary growth step. This gives
+$\theta(x,d)=\{a,n,b\}$ for each $x\in\{a,n,b\}$, and
+$S(d)=\{a,n,b\}$. Leave $C$ unchanged.
+
+\lead{Second visit}
+Use a fresh auxiliary condition with positives $\{a,b\}$.
+Exclude $n,d$ and prescribe $\{a,n,b,d\}$ at both rows. Choose $e$ with
+\[
+\begin{aligned}
+ \theta(a,e)&=\{a\},&\theta(b,e)&=\{a,b\},\\
+ \theta(n,e)&=\{a,n,b,d\},&\theta(d,e)&=\{a,n,b,d\}.
+\end{aligned}
+\]
+Use $\{a,b\}$ as its auxiliary promise. Copy $e$ with $S(e)=\{a,b,e\}$.
+Check directly that
+\[
+ \Theta(\{a,b,e\})=\{a,b\},\qquad
+ \Theta(\{a,b,e,n\})=\{a,n,b,d\}.
+\]
+The extra $n$ reveals even the unshared $d$. We still miss $e$ at this
+finite stage. A later shared partner for $n$ will reveal it.
+
+If we keep adding shared points in this way, let $Y$ be the union of
+the successive shared sets. Then $n\notin Y$, and pairs from $Y$ output
+only shared points.
+Thus $\Theta$ fails on that input. Adding $n$ makes later pairs recover
+all main points. This example treats just one proposed decoder.
+
+\pageof{Putting the proof together}{Why we rebuild the auxiliary condition}{finish}
+At the first visit the prescription at $n$ was $\{a,n\}$. At the second
+it was $\{a,n,b,d\}$. If we had insisted on extending the first auxiliary
+condition, we could never have changed that prescription. Yet on the
+main side rule (2) demands the whole current positive set when we
+pair $n$ with the new shared point.
+
+\note{We keep the \textbf{base} $p$, the \textbf{marker} $n$ and the
+increasing \textbf{shared sets} $C$. We can discard the auxiliary
+condition after every visit. All later auxiliary conditions still extend
+$p$, which is all Case 3 requires.}
+
+\sub{Run all pairs together}
+There are countably many pairs of enumeration operators, since each is
+described by finite programs. List them as $(W_0,J_0),(W_1,J_1),\ldots$.
+Start from the empty condition. At each stage $s=0,1,2,\ldots$ do the following.
+
+\begin{enumerate}
+\item Start pair $s$ using the three cases on page 6. In Cases 1 and 2
+move to the indicated extension and finish with that pair. In Case 3
+record $p,n,C$ for that pair and keep it active.
+\item Visit each active pair among the first $s+1$ pairs. For each one,
+apply pages 7--8 with bound $s$. Move to $u$ and replace its shared
+set $C$ by $G_t$. Leave all other records in place.
+\item Add one more positive point by ordinary growth.
+\end{enumerate}
+
+For instance, if the first three pairs all remain active, the visit
+lists in stages $0,1,2$ are $(0)$, $(0,1)$ and $(0,1,2)$. So each
+active pair gets infinitely many visits.
+
+Only finitely many pairs have begun at each stage. Each change of the
+main condition is an extension, so it preserves the shared sets of all
+the other pairs by page 7. Step 3 guarantees that the union $A$ of the
+main positive sets is infinite. By page 5 this $A$ is IE.
+
+\sub{Computability of the recovery programs}
+The condition in Case 1 quantifies over every later
+extension. We use an ordinary proof by cases, with no algorithm for
+deciding which case holds. Our aim is the existence of $A$. The programs
+used to enumerate it from its infinite subsets must be computable in
+the sense of page 1. We explicitly constructed them on page 3.
+
+\pageof{The conclusion}{Passing to the limit}{limit}
+Fix one pair $(W,J)$. Cases 1 and 2 have already been settled, so
+suppose the pair remains active. Call its marker $n$ and list its
+successive shared sets as
+\[
+                    C_0\subseteq C_1\subseteq C_2\subseteq\cdots .
+\]
+The sets are nested because $t$ extends the auxiliary condition with
+positive set $C_i$, and we take $C_{i+1}=G_t$. Every $C_i$ lies inside
+$A$. Put
+\[
+                          Y=\bigcup_i W(C_i).
+\]
+\sub{The set $Y$ is an infinite subset of $W(A)$}
+Monotonicity gives $W(C_i)\subseteq W(A)$. We visit the pair at
+arbitrarily late stages $s$, each time obtaining an element of $W(C_{i+1})$
+above $s$. Thus $Y$ is unbounded and hence infinite.
+
+\sub{The marker $n$ is absent from $J(Y)$}
+By page 7, $n\notin J(W(C_i))$ for every $i$. If $n\in J(Y)$, some rule
+$(n,F)$ of $J$ would have $F\subseteq Y$. For each element of $F$ choose
+a stage at which it belongs to $W(C_i)$. Since the $W(C_i)$ increase,
+one stage contains all of $F$. So $n\in J(W(C_i))$ at that stage, a
+contradiction. The same argument works immediately if $F$ is empty.
+
+The main construction never removed $n$. Thus $n\in A\dif J(Y)$.
+We have met the target on page 2 for this pair, and hence for every pair.
+
+\note{\textbf{The degree conclusion.} Suppose $B\eqe A$ is UI. Choose
+$W,V$ with $W(A)=B$ and $V(B)=A$, and a single operator $U$ witnessing
+UI for $B$. Apply the target to $W$ and $J=V\circ U$. Since $B$ is
+infinite, there is an infinite $Y\subseteq B$ with $J(Y)\ne A$. But
+\[
+                     J(Y)=V(U(Y))=V(B)=A .
+\]
+This contradiction proves that the IE degree of $A$ contains no UI set.
+Every UI set is IE, so the inclusion of degree classes is strict.}
+
+\sub{The obstacle to trying every extra number}
+Trying $m\in X$ changes nothing, since $X\cup\{m\}=X$. Trying every
+natural number includes guesses outside $A$, for which safety gives no
+guarantee. An enumeration procedure cannot take back a wrong answer.
+The argument above rules out every possible uniform workaround, even
+after changing the representative.
+\end{document}
